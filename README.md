@@ -1,177 +1,155 @@
-# Agentic — Layanan Akademik & Pengaduan Mahasiswa (UIN Sunan Gunung Djati Bandung)
+# Agentic
 
-**Agentic** adalah platform dukungan layanan akademik dan analitik pengaduan mahasiswa pada studi kasus UIN Sunan Gunung Djati Bandung (Proyek UAS Natural Language Processing — CPMK0503). Sistem ini mengintegrasikan orkestrasi Multi-Agent berbasis LangGraph, klasifikasi sentimen IndoBERT-v2 terkalibrasi secara lokal, pencarian prosedur Hybrid RAG pada 8 dokumen SOP kampus, serta Memori Episodik Memento berbasis Case-Based Reasoning (CBR) di balik antarmuka web FastAPI dan React.
+Proyek UAS mata kuliah Natural Language Processing (CPMK0503) untuk layanan akademik dan analitik pengaduan mahasiswa di UIN Sunan Gunung Djati Bandung.
 
----
+Sistem ini menggabungkan model klasifikasi sentimen lokal (IndoBERT-v2 terkalibrasi), pencarian SOP berbasis Hybrid RAG, memori kasus Memento (Case-Based Reasoning), serta orkestrasi multi-agent LangGraph. Antarmuka utamanya berupa web app FastAPI + React, dengan fallback opsional di Streamlit.
 
-## 1. Arsitektur & Komponen Utama
+## Gambaran Arsitektur
 
-| Komponen | Implementasi Teknis | Metrik / Spesifikasi Aktual |
+| Bagian | Implementasi |
+| :--- | :--- |
+| Klasifikasi & Kalibrasi | Fine-tuning `indobenchmark/indobert-base-p1` lokal pada 510 ulasan bersih (`zero overlap`), diikuti Temperature Scaling (`scipy.optimize`) pada logits validasi. |
+| Retrieval SOP (Hybrid RAG) | `intfloat/multilingual-e5-small` (dense) + `BM25Okapi` (sparse) digabung lewat Reciprocal Rank Fusion (`k=60`), diranking ulang dengan `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`, plus pre-retrieval unit filter. |
+| Alur Agen & Memori | LangGraph 7 node (`input_guardrail` -> `orchestrator` -> `sentiment_analyst` -> `policy_rag` -> `resolution_agent` -> `self_corrector` -> `finalize`). Memakai 4 lapis memori: short-term (`MemorySaver`, 3 turn), semantik (ChromaDB + BM25), prosedural (`procedural_rules.yaml`), dan episodik Memento (SQLite WAL + ChromaDB `episodic_cases`). |
+| Keamanan & HITL | Sensor PII berbasis regex sebelum ke LLM, blokir prompt injection secara lokal (tanpa memanggil API LLM), pengecekan ulang 4 kriteria oleh `self_corrector` (maks 1 revisi), flag `TINJAU_MANUAL` jika confidence `< 0.75`, dan draf tiket Pydantic v2 berstatus `PENDING_HUMAN_APPROVAL`. |
+| Antarmuka | FastAPI (`api/main.py`) + React 19, TypeScript, Vite, dan Tailwind CSS (`frontend/`), terdiri dari 4 halaman (*Layanan*, *Tiket & Memori*, *Analitik*, *Evaluasi*) dan panel X-Ray di satu port (`localhost:8000`). Tersedia juga versi alternatif Streamlit (`app/streamlit_app.py`). |
+
+## Hasil Evaluasi
+
+### Sentimen & Retrieval RAG
+
+| Pengujian | Konfigurasi | Hasil |
 | :--- | :--- | :--- |
-| **Klasifikasi & Kalibrasi** | Fine-tuning `indobenchmark/indobert-base-p1` lokal + *Post-Hoc Temperature Scaling* (`scipy.optimize`) pada data bersih (`510` ulasan, *zero overlap*) | Test Accuracy `92.21%`, F1-Macro `0.9220` (`+14.26%` vs TF-IDF + LinearSVC `0.7794`), suhu optimal `T = 2.1046`, Test NLL `0.3730 -> 0.2604` (`-30.2%`) |
-| **Retrieval SOP (Hybrid RAG)** | Dense `intfloat/multilingual-e5-small` + Sparse `BM25Okapi` + Reciprocal Rank Fusion (`k = 60`) + Cross-Encoder `mmarco-mMiniLMv2-L12-H384-v1` + Pre-Retrieval Unit Filter | `124 chunks` dari `8` dokumen SOP (`chunk_size=450`, `overlap=80`), Doc Recall@1 `100%`, KW Hit@3 `92.1%`, pengurangan ukuran konteks `-46.1%`, penghematan token `-16.1%` |
-| **Orkestrasi & 4 Lapis Memori** | Graph 7-node LangGraph (`input_guardrail -> orchestrator -> sentiment_analyst -> policy_rag -> resolution_agent -> self_corrector -> finalize`) | 1) Short-Term (`MemorySaver`, 3 turn), 2) Semantic (ChromaDB + BM25), 3) Procedural (`procedural_rules.yaml`), 4) Episodic Memento CBR (SQLite WAL + ChromaDB `episodic_cases`) |
-| **Guardrail & HITL** | Sensor PII regex pra-LLM, deteksi Prompt Injection deterministik, *self-correction loop* 4 kriteria (maks 1x revisi), dan tiket Pydantic v2 | Redaksi NIM/HP/NIK/email `100%`, blokir injeksi `100%` (`0` token LLM), flag `TINJAU_MANUAL` jika confidence `< 0.75`, tiket eskalasi berstatus `PENDING_HUMAN_APPROVAL` |
-| **Antarmuka Web** | REST API **FastAPI** (`api/main.py`) + SPA **React 19, TypeScript, Vite, Tailwind CSS** (`frontend/`), serta fallback **Streamlit** (`app/streamlit_app.py`) | 4 layar operasional (*Layanan*, *Tiket & Memori*, *Analitik*, *Evaluasi*) + panel *Inspeksi Agen (X-Ray)*, disajikan satu port di `http://localhost:8000` |
+| Sentimen (`test.csv`, n=77) | TF-IDF (1,2-gram) + LinearSVC | Accuracy `77.92%`, F1-Macro `0.7794` |
+| Sentimen (`test.csv`, n=77) | IndoBERT-v2 + Temperature Scaling (`T=2.1046`) | Accuracy `92.21%`, F1-Macro `0.9220` (`+14.26%` vs SVM), Test NLL `0.3730 -> 0.2604` (`-30.2%`) |
+| RAG (`24` query) | Naive RAG (`chunk=1000`, dense-only, `45` chunk) | Doc Recall@1 `95.83%`, MRR@5 `0.9792`, latensi `15.19 ms` |
+| RAG (`24` query) | Hybrid RRF (`chunk=450`, dense + BM25, `124` chunk) | Doc Recall@1 `100.0%`, KW Hit@3 `84.79%`, latensi `16.95 ms` |
+| RAG (`24` query) | Advanced RAG (RRF + Cross-Encoder) | Doc Recall@1 `100.0%`, KW Hit@3 `91.04%`, latensi `45.14 ms` |
+| RAG (`24` query) | Advanced + Unit Filter (mode produksi) | Doc Recall@1 `100.0%`, KW Hit@3 `92.08%`, latensi `46.15 ms` |
 
----
+Pada uji E2E RAG, pemecahan dokumen yang lebih kecil di mode produksi memangkas panjang konteks sebesar `46.1%` dan menghemat token sekitar `16.1%` dibanding Naive RAG.
 
-## 2. Ringkasan Hasil Evaluasi (CPMK0503)
+### Uji End-to-End Agen (25 Skenario) & Ablasi Memento
 
-### A. Klasifikasi Sentimen & Ablasi Retrieval RAG
-
-| Pengujian | Konfigurasi | Metrik Utama | Hasil |
-| :--- | :--- | :--- | :--- |
-| **Klasifikasi Sentimen (`test.csv`, `n = 77`)** | Baseline TF-IDF (1,2-gram) + LinearSVC | Accuracy / F1-Macro | `77.92%` / `0.7794` |
-| **Klasifikasi Sentimen (`test.csv`, `n = 77`)** | IndoBERT-v2 + Temperature Scaling (`T = 2.1046`) | Accuracy / F1-Macro / Test NLL | `92.21%` / `0.9220` / `0.2604` (turun dari `0.3730`) |
-| **Ablasi RAG (`24` Queries)** | Naive RAG (`chunk=1000`, Dense-only) | Doc Recall@1 / MRR@5 / Latensi | `95.83%` / `0.9792` / `15.19 ms` |
-| **Ablasi RAG (`24` Queries)** | Hybrid RRF (`chunk=450`, Dense + BM25) | Doc Recall@1 / KW Hit@3 / Latensi | `100.0%` / `84.79%` / `16.95 ms` |
-| **Ablasi RAG (`24` Queries)** | Advanced RAG (Hybrid RRF + Cross-Encoder) | Doc Recall@1 / KW Hit@3 / Latensi | `100.0%` / `91.04%` / `45.14 ms` |
-| **Ablasi RAG (`24` Queries)** | Advanced RAG + Pre-Retrieval Unit Filter | Doc Recall@1 / KW Hit@3 / Latensi | `100.0%` / `92.08%` / `46.15 ms` |
-
-### B. Evaluasi End-to-End 25 Skenario Agen & Ablasi Memento CBR
-
-| Dimensi Evaluasi | Hasil Aktual | Catatan Teknis |
+| Aspek | Hasil | Catatan |
 | :--- | :--- | :--- |
-| **Task Completion Rate (TCR)** | `100.0%` (`25/25` skenario) | Mencakup 6 kategori: SOP multi-turn, keluhan + PII, ulasan ambigu, analitik admin, out-of-scope, dan adversarial |
-| **Akurasi Routing & Validitas Tiket** | `100.0%` / `100.0%` | Seluruh tiket keluhan tervalidasi skema Pydantic v2 dengan SLA unit sesuai `procedural_rules.yaml` |
-| **Skor LLM-as-a-Judge (`n = 22`)** | `9.93 / 10` (`22/22 Good`) | Rata-rata kategori `ADMIN_ANALYTICS`: Judge `9.67/10` (ROUGE-L `0.1311`, BLEU `0.0364`) |
-| **Ablasi Memento CBR (`5` Kasus)** | Konsistensi `+3.80 / 10` (`6.20 -> 10.00`) | Pemanfaatan *lesson learned* naik `60% -> 100%` (`+40%`); tambahan latensi retrieval lokal `+22.3 ms` |
-| **Guardrail PII & Prompt Injection** | `100.0%` (`0` kebocoran, `0` bypass) | Prompt injection dihentikan langsung di `input_guardrail` tanpa memanggil API LLM |
-| **Distribusi Latensi & Efisiensi Token** | Median warm `4.44 dtk` · `2.305 token/tugas` | Mean warm `7.05 dtk`; `P95 29.70 dtk` akibat retry backoff 429 Free Tier pada `SC06` dan `SC16` (biaya aktual `Rp 0`) |
+| Task Completion Rate | `100.0%` (`25/25`) | Meliputi SOP multi-turn, keluhan + PII, ulasan ambigu, analitik admin, out-of-scope, dan adversarial |
+| Routing & Validitas Tiket | `100.0%` / `100.0%` | SLA unit sesuai `procedural_rules.yaml` dan lolos skema Pydantic v2 |
+| Guardrail PII & Injeksi | `100.0%` pada skenario uji | `0` kebocoran PII dan `0` bypass; injeksi dihentikan lokal (`0` token LLM) |
+| Skor LLM-as-a-Judge (n=22) | `9.93 / 10` (`22/22` Good) | Kategori `ADMIN_ANALYTICS`: Judge `9.67/10`, ROUGE-L `0.1311`, BLEU `0.0364` |
+| Ablasi Memento CBR (5 kasus) | Konsistensi `6.20 -> 10.00` (`+3.80/10`) | Pemanfaatan *lesson learned* naik `60% -> 100%`; tambahan latensi retrieval lokal `+22.3 ms` |
+| Latensi & Token | Median `4.44 dtk`, rata-rata `2.305` token/tugas | Mean warm `7.05 dtk`; P95 `29.70 dtk` akibat retry 429 pada `SC06` & `SC16` (Free Tier, biaya aktual `Rp 0`) |
 
-Rincian hasil pengujian per kategori, tabel analisis kesalahan, serta 4 catatan diskusi kritis dan keterbatasan metodologis (potensi bias juri satu keluarga model, perbedaan metrik leksikal ROUGE-L/BLEU terhadap penilaian semantik, pemisahan efek backoff 429 pada latensi Memento, serta ekor latensi kuota Free Tier) terdokumentasi di [eval_results/EVALUATION_REPORT.md](eval_results/EVALUATION_REPORT.md).
+### Catatan & Keterbatasan
 
----
+- **Bias juri LLM:** Penjawab dan penilai memakai keluarga model yang sama (`gemini-3.5-flash-lite`), sehingga skor `9.93/10` perlu dibaca hati-hati. Ke depannya perlu juri lintas model atau penilaian manusia.
+- **ROUGE-L/BLEU rendah pada analitik admin:** Skor leksikal (`0.1311` / `0.0364`) kontras dengan skor juri (`9.67/10`) karena jawaban ditulis sebagai laporan bernomor, sedangkan acuan berbentuk satu paragraf.
+- **Latensi Memento:** Angka waktu total pada skenario `MEM03__OFF` ikut melonjak karena *retry rate limit*, sehingga tidak dapat dibaca seolah Memento mempercepat waktu respons total; beban tambah lokalnya hanya sekitar `+22.3 ms` di tahap retrieval.
+- **Ekor latensi Free Tier & kalibrasi sampel kecil:** Nilai P95 `29.70 dtk` dipicu *backoff 429* di 2 skenario (`SC06`, `SC16`). Pada evaluasi kalibrasi, Test NLL turun tajam tetapi ECE sedikit bergeser (`0.0710 -> 0.0911`) karena ukuran data uji yang kecil (`77` ulasan).
 
-## 3. Struktur Direktori
+Detail lengkap per kategori, analisis error, dan grafik tersimpan di [eval_results/EVALUATION_REPORT.md](eval_results/EVALUATION_REPORT.md).
+
+## Struktur Folder
 
 ```text
-agentic-campus-nlp/
-├── api/
-│   ├── __init__.py
-│   ├── main.py                     # Server FastAPI (11 endpoint REST + static SPA mount)
-│   └── schemas.py                  # Skema Pydantic v2 untuk kontrak request/response API
-├── frontend/
-│   ├── index.html                  # Entry HTML SPA (Inter & JetBrains Mono)
-│   ├── package.json                # Konfigurasi React 19, TypeScript, Vite, Tailwind CSS
-│   ├── vite.config.ts              # Konfigurasi build & dev proxy /api -> :8000
+agentic-campus/
+├── api/                  # Server FastAPI (main.py) dan skema Pydantic v2 (schemas.py)
+├── frontend/             # SPA React 19 + TypeScript + Vite + Tailwind CSS
 │   └── src/
-│       ├── App.tsx                 # Shell aplikasi 2-tier (Icon Rail, Sidebar, Inset Canvas)
-│       ├── index.css               # Token CSS Linear Dark Matte & tipografi tabular
-│       ├── lib/api.ts              # Klien HTTP bertipe untuk seluruh endpoint FastAPI
-│       ├── types/api.ts            # Definisi tipe TypeScript respons backend
-│       ├── components/             # AgenticLogo, Sidebar, Badge, AgentInspectorDrawer
-│       └── screens/                # StudentService, TicketsMemory, Analytics, Evaluation
+│       ├── components/   # AgenticLogo, Sidebar, Badge, AgentInspectorDrawer
+│       ├── screens/      # StudentService, TicketsMemory, Analytics, Evaluation
+│       ├── lib/api.ts    # HTTP client untuk endpoint FastAPI
+│       └── types/api.ts  # Tipe respons API
 ├── src/
-│   ├── config.py                   # Konfigurasi path, SEED=42, ambang kalibrasi, tarif referensi
-│   ├── nlp/                        # data_audit.py, train_indobert.py, sentiment_service.py
-│   ├── rag/                        # ingestion.py (ChromaDB + BM25), retriever.py (RRF + Reranker)
-│   ├── llm/                        # gemini_client.py (rate limiter, exponential backoff, telemetri)
-│   ├── guardrails/                 # security.py (redaksi PII & deteksi prompt injection)
-│   ├── memory/                     # procedural_rules.yaml, case_memory.py (SQLite WAL + ChromaDB)
-│   ├── tools/                      # ticket_tool.py (HITL tiket), analytics_tool.py (batch 510 ulasan)
-│   └── agents/                     # state.py, nodes.py, graph.py (LangGraph Multi-Agent)
-├── app/
-│   └── streamlit_app.py            # Antarmuka fallback 4-tab Streamlit
+│   ├── config.py         # Path terpusat, SEED=42, ambang kalibrasi, parameter model
+│   ├── nlp/              # data_audit.py, train_indobert.py, sentiment_service.py
+│   ├── rag/              # ingestion.py (ChromaDB + BM25), retriever.py (RRF + Cross-Encoder)
+│   ├── llm/              # gemini_client.py (rate limiter, retry backoff, telemetri)
+│   ├── guardrails/       # security.py (redaksi PII & deteksi prompt injection)
+│   ├── memory/           # procedural_rules.yaml, case_memory.py (SQLite WAL + ChromaDB)
+│   ├── tools/            # ticket_tool.py (HITL), analytics_tool.py (batch 510 ulasan)
+│   └── agents/           # state.py, nodes.py, graph.py (LangGraph)
+├── app/                  # Fallback UI Streamlit (streamlit_app.py)
 ├── data/
-│   ├── raw/                        # Dataset mentah ulasan & intents.json
-│   ├── processed/                  # Dataset_UIN_clean.csv (510 baris), train/val/test.csv, audit_log.json
-│   ├── kb_sop/                     # 8 dokumen SOP layanan akademik UIN SGD Bandung (.md)
-│   └── eval/                       # rag_eval_queries.json (24) & agent_eval_scenarios.json (25)
-├── eval/                           # Skrip benchmark Fase 2-4 & generator grafik/laporan
-├── eval_results/                   # Metrik JSON/CSV, 6 grafik PNG 300 DPI, EVALUATION_REPORT.md
-├── scripts/
-│   └── verify_web_api.py           # Skrip uji otomatis SPA, FastAPI TestClient, & reset DB demo
-├── models/indobert_sentimen_v2/    # Bobot model lokal & calibration.json (diabaikan Git)
-├── storage/                        # chroma_db/, bm25_index.pkl, campus_agent.db, hf_cache/ (diabaikan Git)
-├── .env.example                    # Template konfigurasi environment tanpa kredensial
-├── requirements.txt                # Daftar dependensi Python
-├── run_web.ps1                     # Peluncur utama aplikasi web FastAPI + React
-└── run_app.ps1                     # Peluncur fallback Streamlit
+│   ├── raw/              # Dataset awal & intents.json
+│   ├── processed/        # Dataset_UIN_clean.csv, train/val/test.csv, audit_log.json
+│   ├── kb_sop/           # 8 dokumen SOP layanan akademik (.md)
+│   └── eval/             # Query RAG (24) & skenario agen (25)
+├── eval/                 # Skrip benchmark Fase 2-4 & generator laporan
+├── eval_results/         # JSON/CSV metrik, grafik PNG, dan EVALUATION_REPORT.md
+├── scripts/              # verify_web_api.py (uji cepat endpoint & reset DB demo)
+├── models/               # Bobot IndoBERT-v2 & calibration.json (di-ignore Git)
+├── storage/              # ChromaDB, bm25_index.pkl, campus_agent.db, hf_cache (di-ignore Git)
+├── .env.example          # Template environment variable
+├── requirements.txt
+├── run_web.ps1           # Launcher utama (FastAPI + React)
+└── run_app.ps1           # Launcher alternatif (Streamlit)
 ```
 
----
+## Cara Menjalankan (Windows PowerShell)
 
-## 4. Cara Instalasi & Menjalankan (Windows PowerShell)
+Prasyarat: Python `3.11+`, Node.js `20+` dengan `npm`, dan API key Google AI Studio (`GEMINI_API_KEY`).
 
-### Prasyarat
-- Python `3.11+`
-- Node.js `20+` dan `npm`
-- Kunci API Google AI Studio (`GEMINI_API_KEY`)
+### 1. Clone & Setup Environment
 
-### 1. Setup Environment Python & Konfigurasi `.env`
 ```powershell
+git clone https://github.com/boriqq/agentic-campus.git
+cd agentic-campus
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
-Buka file `.env` dan isi `GEMINI_API_KEY` dengan kunci API yang valid.
 
-### 2. Membangun Model (`models/`) & Indeks RAG (`storage/`) pada Fresh Clone
-Karena direktori `models/` dan `storage/` dikecualikan di `.gitignore`, jalankan langkah berikut sebelum menyalakan server web pada *fresh clone* (dataset teraudit di `data/processed/` sudah tersedia di repositori, sehingga `data_audit.py` bersifat opsional):
+Isi `GEMINI_API_KEY` di dalam file `.env`.
+
+### 2. Bangun Model & Indeks RAG
+
+Folder `models/` dan `storage/` tidak ikut di-push ke GitHub, jadi kedua skrip wajib di bawah ini perlu dijalankan sekali pada *fresh clone*. Dataset bersih di `data/processed/` sudah tersedia di repo, sehingga `data_audit.py` hanya opsional.
+
 ```powershell
 $env:HF_HOME = "storage\hf_cache"
 $env:USE_HUB_KERNELS = "0"
 
-# Opsional: jalankan ulang audit & split dataset (data/processed/ sudah ada di repo)
+# Opsional: jalankan ulang audit dan split dataset
 python src/nlp/data_audit.py
 
-# Wajib pada fresh clone: latih IndoBERT-v2 + kalibrasi -> models/indobert_sentimen_v2/ & calibration.json
+# Wajib: latih IndoBERT-v2 + kalibrasi suhu
 python src/nlp/train_indobert.py
 
-# Wajib pada fresh clone: bangun indeks ChromaDB + BM25 -> storage/chroma_db/ & storage/bm25_index.pkl
+# Wajib: bangun indeks ChromaDB + BM25 dari 8 dokumen SOP
 python src/rag/ingestion.py
 ```
-Catatan teknis:
-- Pengaturan `$env:HF_HOME` dan `$env:USE_HUB_KERNELS` di atas diperlukan saat menjalankan `train_indobert.py` agar bobot model dari HuggingFace tersimpan di `storage/hf_cache/` dan kompatibel dengan `transformers 5.27`; skrip `ingestion.py` dan `run_web.ps1` sudah menyetel variabel tersebut secara otomatis.
-- Database SQLite `storage/campus_agent.db`, 5 kasus awal Memento (`episodic_cases`), dan model reranker `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` (diunduh ke `storage/hf_cache/`) akan diinisialisasi otomatis saat startup pertama API (atau dapat dijalankan manual lewat `python src/memory/case_memory.py`).
 
-### 3. Instalasi & Build Frontend React
+Dua variabel environment di atas diperlukan saat menjalankan `train_indobert.py` agar cache HuggingFace masuk ke `storage/hf_cache/` dan kompatibel dengan versi `transformers` proyek (`ingestion.py` dan `run_web.ps1` sudah mengaturnya otomatis). Database SQLite `storage/campus_agent.db`, 5 kasus awal Memento, dan model reranker `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` akan dibuat otomatis saat startup pertama API (atau manual lewat `python src/memory/case_memory.py`).
+
+### 3. Build Frontend & Jalankan Aplikasi
+
 ```powershell
 npm --prefix frontend install
 npm --prefix frontend run build
+.\run_web.ps1
 ```
 
-### 4. Menjalankan Aplikasi Web
-- **Mode Produksi Satu Port (Direkomendasikan):**
-  ```powershell
-  .\run_web.ps1
-  ```
-  Aplikasi web tersedia di `http://localhost:8000` dan dokumentasi OpenAPI/Swagger di `http://localhost:8000/docs`.
+Aplikasi berjalan di `http://localhost:8000` (dokumentasi API di `http://localhost:8000/docs`).
 
-- **Mode Pengembangan (Vite HMR + FastAPI Auto-Reload):**
-  ```powershell
-  .\run_web.ps1 -Dev
-  ```
-  Frontend HMR berjalan di `http://localhost:5173` dengan proxy `/api` ke `http://127.0.0.1:8000`.
+Opsi lain:
+- Mode dev (Vite HMR + reload FastAPI): `.\run_web.ps1 -Dev` (`http://localhost:5173`)
+- Versi fallback Streamlit: `.\run_app.ps1` (`http://localhost:8501`)
+- Uji otomatis API & reset database demo: `.\.venv\Scripts\python.exe scripts/verify_web_api.py`
 
-- **Mode Fallback Streamlit:**
-  ```powershell
-  .\run_app.ps1
-  ```
-  Aplikasi Streamlit berjalan di `http://localhost:8501`.
-
-- **Verifikasi Otomatis Endpoint & Reset Database Demo:**
-  ```powershell
-  .\.venv\Scripts\python.exe scripts/verify_web_api.py
-  ```
-
----
-
-## 5. Daftar Endpoint REST API (`api/main.py`)
+## Endpoint API (`api/main.py`)
 
 | Metode | Path | Fungsi |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Mengembalikan metrik kesiapan model IndoBERT-v2 (`F1`, `T`), jumlah chunk RAG, jumlah kasus Memento, tiket pending, dan model LLM aktif. |
-| `POST` | `/api/chat` | Menjalankan eksekusi Multi-Agent LangGraph untuk satu giliran pesan mahasiswa beserta jejak X-Ray, sitasi SOP, tiket eskalasi, latensi, dan token. |
-| `GET` | `/api/tickets` | Mengambil ringkasan jumlah tiket per status dan daftar tiket eskalasi dengan dukungan filter `status` serta pencarian kata kunci `q`. |
-| `POST` | `/api/tickets/{ticket_id}/approve` | Menyetujui tiket HITL (`APPROVED`) dan otomatis menyimpan kasus terselesaikan ke SQLite `case_memory` serta ChromaDB `episodic_cases`. |
-| `POST` | `/api/tickets/{ticket_id}/reject` | Menolak tiket eskalasi (`REJECTED`) beserta catatan alasan penolakan verifikator. |
-| `GET` | `/api/memento` | Mengambil seluruh daftar kasus historis pada Memori Episodik Memento beserta jumlah sinkronisasi SQLite dan ChromaDB. |
-| `POST` | `/api/demo/reset` | Mengosongkan tiket/log interaksi uji coba dan mengembalikan Memori Memento ke 5 kasus *seed* awal. |
-| `POST` | `/api/analytics/batch` | Menjalankan analisis sentimen batch IndoBERT-v2, IKM proksi, pemetaan unit & SERVQUAL, serta 10 keluhan prioritas (dataset bawaan 510 ulasan atau unggahan CSV). |
-| `POST` | `/api/analytics/policy-report` | Menyusun laporan kebijakan eksekutif Markdown melalui rute `ADMIN_ANALYTICS` dengan rujukan wajib `SOP-07` dan `SOP-08`. |
-| `GET` | `/api/eval/summary` | Mengambil seluruh metrik aktual Fase 1, Fase 2, dan Fase 4, histogram distribusi latensi 25 skenario, serta 4 catatan diskusi kritis. |
-| `GET` | `/api/eval/report-download` | Mengunduh file laporan evaluasi lengkap `eval_results/EVALUATION_REPORT.md` sebagai lampiran Markdown. |
+| `GET` | `/api/health` | Status kesiapan model (`F1`, `T`), jumlah chunk RAG, kasus Memento, tiket pending, dan model LLM aktif. |
+| `POST` | `/api/chat` | Menjalankan alur LangGraph untuk satu pesan mahasiswa lengkap dengan trace X-Ray, sitasi SOP, draf tiket, latensi, dan token. |
+| `GET` | `/api/tickets` | Ringkasan dan daftar tiket eskalasi (mendukung filter `status` dan pencarian `q`). |
+| `POST` | `/api/tickets/{ticket_id}/approve` | Menyetujui tiket HITL (`APPROVED`) sekaligus menyimpan kasusnya ke SQLite dan ChromaDB (`episodic_cases`). |
+| `POST` | `/api/tickets/{ticket_id}/reject` | Menolak tiket (`REJECTED`) beserta catatan verifikator. |
+| `GET` | `/api/memento` | Daftar kasus historis di Memori Episodik Memento dan status sinkronisasi SQLite/ChromaDB. |
+| `POST` | `/api/demo/reset` | Mengosongkan tiket/log uji coba dan mengembalikan Memento ke 5 kasus awal. |
+| `POST` | `/api/analytics/batch` | Analisis sentimen batch IndoBERT-v2, IKM proksi, pemetaan unit & SERVQUAL, dan 10 keluhan prioritas (default 510 ulasan atau CSV unggahan). |
+| `POST` | `/api/analytics/policy-report` | Menyusun laporan kebijakan berbasis rute `ADMIN_ANALYTICS` dengan rujukan `SOP-07` dan `SOP-08`. |
+| `GET` | `/api/eval/summary` | Metrik Fase 1, 2, dan 4, histogram latensi 25 skenario, serta catatan diskusi kritis. |
+| `GET` | `/api/eval/report-download` | Mengunduh `eval_results/EVALUATION_REPORT.md`. |
