@@ -1,0 +1,40 @@
+# Core Deep Learning & NLP (Fase 1)
+# Catatan GPU NVIDIA Windows: untuk CUDA 12.4 gunakan --index-url https://download.pytorch.org/whl/cu124
+torch>=2.6.0
+transformers>=5.27.1
+accelerate>=1.16.0
+safetensors>=0.8.0
+scikit-learn>=1.9.1
+scipy>=1.17.1
+
+# Data Processing & Visualization
+pandas>=3.1.2
+numpy>=2.4.6
+matplotlib>=3.11.2
+altair>=6.4.0
+PyYAML>=6.0.4
+python-dotenv>=1.2.4
+pydantic>=2.14.4
+
+# Advanced RAG & Vector/Sparse Indexing (Fase 2)
+chromadb>=1.5.9
+sentence-transformers>=6.3.0
+rank-bm25>=0.2.2
+langchain-text-splitters>=1.2.0
+
+# Multi-Agent Orchestration & LLM Client (Fase 3)
+langgraph>=1.3.3
+google-genai>=3.9.0
+
+# Comprehensive Evaluation Metrics (Fase 4)
+rouge-score>=0.1.2
+nltk>=3.10.4
+
+# Interactive Demo UI (Fase 5)
+streamlit>=1.68.0
+
+# Production Web API (FastAPI + React)
+fastapi>=0.168.0
+uvicorn>=0.56.0
+python-multipart>=0.0.34
+httpx>=0.29.0

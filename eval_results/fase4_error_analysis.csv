@@ -1,0 +1,1 @@
+scenario_id,category,user_input,expected_route,actual_route,sentimen,confidence_calibrated,rekomendasi_tindakan,ticket_created,tcr_success,judge_overall,judge_label,failure_reasons,judge_explanation

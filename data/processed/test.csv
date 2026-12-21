@@ -1,0 +1,78 @@
+﻿id,teks,label_manual,aspek_layanan,unit_tujuan,dimensi_servqual
+489,Kemarin saya pinjam dua buku referensi buat tugas akhir.,netral,Perpustakaan,UPT Perpustakaan,Tangible
+441,Saya pakai E-Knows buat download materi dan ngumpulin tugas.,netral,E-Learning (E-Knows),PTIPD,Reliability
+237,Tempat belajar berbasis wahyu memandu ilmu,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+161,"Bagus, untuk parkir alangkah baiknya di tambah",positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+46,Saya kuliah disini di UIN cibiru deket bunderan manisi,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+410,Kurangnya lahan hijau dan lahan parkir kurang memadai.,negatif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+437,"Forum diskusi E-Knows aktif, dosennya responsif jawab pertanyaan.",positif,E-Learning (E-Knows),PTIPD,Responsiveness
+7,Salam sangat membantu dan cukup bagus untuk kami para mahasiswa UIN,positif,Sistem Informasi (SALAM/Portal),PTIPD,Empathy
+149,"Cari menu pengajuan cuti di SALAM susah banget, gak ada kolom pencarian.",negatif,Sistem Informasi (SALAM/Portal),PTIPD,Tangible
+445,Kelas persiapan di LC materinya terstruktur dan banyak latihan.,positif,E-Learning (E-Knows),PTIPD,Assurance
+494,Waktu pengerjaan kuis E-Knows terlalu mepet buat soal sebanyak itu.,negatif,E-Learning (E-Knows),PTIPD,Responsiveness
+397,Acara Wisuda putri keduaku....,netral,Administrasi & Layanan Akademik,BAK / Fakultas,Assurance
+61,"Pas ngajuin surat keterangan, SALAM minta upload ulang berkas yang sama berkali-kali. Capek.",negatif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+442,"Susah banget ngehubungin LC, telepon gak diangkat dan chat gak dibales.",negatif,Pusat Bahasa (LC),Pusat Bahasa (LC),Responsiveness
+111,Fitur riwayat nilai di SALAM rapi dan gampang dicek tiap semester.,positif,Sistem Informasi (SALAM/Portal),PTIPD,Responsiveness
+425,"Admin SALAM sigap, kendala login saya langsung ditangani.",positif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+125,"Saya baru pertama kali pakai SALAM, masih belajar menu-menunya.",netral,Sistem Informasi (SALAM/Portal),PTIPD,Tangible
+340,Sangat baik,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+203,"Kampusku, saya dari FDK prodi PMI",netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+129,"Dosen saya rajin ngasih komentar di tugas lewat E-Knows, jadi paham kekurangannya.",positif,E-Learning (E-Knows),PTIPD,Reliability
+117,"Akses E-Knows stabil, hampir gak pernah down di jam ngumpulin tugas.",positif,E-Learning (E-Knows),PTIPD,Reliability
+252,"Colokan listrik di perpustakaan kurang, laptop saya sering mati pas ngerjain skripsi.",negatif,Perpustakaan,UPT Perpustakaan,Reliability
+47,Bikin macet bos ah,negatif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+138,"Jadwal tes LC fleksibel, banyak pilihan sesi.",positif,Pusat Bahasa (LC),Pusat Bahasa (LC),Responsiveness
+314,Kampus berbasis keagamaan yang adhem. Ada Ma'haj Santri & Santriwati di dalam lingkungan kampus.,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+120,Ada yang pernah akses repository perpustakaan buat skripsi?,netral,Perpustakaan,UPT Perpustakaan,Tangible
+281,Cara nyambung gimana sihh,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+89,"Mantap ini kampus terbaik, mahasiswa nya juga pada sering itikaf di masjid nya",positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Assurance
+144,Toilet di perpustakaan kurang bersih.,negatif,Perpustakaan,UPT Perpustakaan,Tangible
+70,"Komputer tes di LC sempat hang, jawaban saya hampir hilang.",negatif,Pusat Bahasa (LC),Pusat Bahasa (LC),Reliability
+278,Captcha nya error Mulu min :( gabisa login,negatif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+280,Gk bisa ah gk nyambung,negatif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+439,"E-Knows bantu banget buat belajar, materi dosen lengkap dan tersusun per pertemuan.",positif,E-Learning (E-Knows),PTIPD,Empathy
+254,"Pengumuman akademik di SALAM selalu update, jadi gak ketinggalan info.",positif,Sistem Informasi (SALAM/Portal),PTIPD,Assurance
+332,"Pelayanan ramah, bimbingan tetbaik",positif,Administrasi & Layanan Akademik,BAK / Fakultas,Empathy
+490,Jumlah sesi tes di LC terlalu sedikit dibanding jumlah mahasiswa yang butuh sertifikat.,negatif,Pusat Bahasa (LC),Pusat Bahasa (LC),Assurance
+486,"Suasana perpustakaan tenang, cocok buat fokus ngerjain tugas akhir.",positif,Perpustakaan,UPT Perpustakaan,Tangible
+17,"Pelayanan emang bagus okelah layanan akademiknya, kaya salam eknows dan lainnya",positif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+172,"Universitas Islam Negeri Sunan Gunung Djati Bandung atau biasa disingkat UIN SGD Bandung adalah salah satu perguruan tinggi yang berada di Kota Bandung. Salah satu lokasi dengan area terbesarnya l berada di Jalan A. H. Nasution, Kecamatan Cibiru, Bandung Jawa Barat. UIN SGD Bandung salah satu universitas yang berbasis atas keilmuan Agama Islam. Pada awal berdirinya di tahun 1968, universitas ini bernama Institut Agama Islam Negeri (IAIN) Sunan Gunung Djati. UIN SGD Bandung saat ini terdiri dari sepuluh fakultas yang menawarkan berbagai jurusan atau program studi. Disini juga menyediakan pendidikan dalam berbagai jenjang mulai dari diploma tiga (D3), sarjana (S1), magister (S2) dan doktoral (S3). UIN SGD Bandung juga berhak menyandang sebagai salah satu universitas unggulan di Bandung dan sekitarnya. Area kampus UIN SGD Bandung di Jalan A. H. Nasution ini terbilang besar. Selain bisa masuk melalui pintu utama, ada beberapa jalan alternatif khusus pejalan kaki yang bisa dilewati untuk masuk ke kampus ini. Tepatnya melalui Jalan Manisi dan Jalan Cipadung. Kedua jalan tersebut memang mengapit UIN SDG Bandung. UIN SGD Bandung juga kampus yang teduh dan sejuk. Sepanjang jalan ditiap Fakultas yang dilewati, anda akan melihat teduhnya pepohonan yang membuat suasana disekitar kampus menjadi menyenangkan. Terdapat sebuah masjid besar kebanggan mahasiwa UIN SDG Bandung juga, yang dinamai Masjid Ikomah UIN SGD Bandung. Sayangnya, dengan luas area yang sangat besar, ditambah mahasiswa yang sangat banyak, rasanya ketersediaan lahan parkir belum ditaraf mencukupi. Mencari parkir khususnya mobil cukup merepotkan disini. Untuk motor sendiri, beberapa ruas lahan kosong memang sengaja diperuntukan untuk kendaraan roda dua. Itupun dalam kondisi sesak antar satu motor dengan yang lainnya.",positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+75,"Hasil TOEFL dari LC udah bisa dilihat dua hari setelah tes, prosesnya lancar.",positif,Pusat Bahasa (LC),Pusat Bahasa (LC),Reliability
+409,Gedung rektor UIN Sunan Gunung Djati Bandung merupakan gedung paling antik yang masih berdiri di kampus ini.,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+427,"SALAM fungsinya lumayan lengkap, cuma ya tampilannya standar aja menurut saya.",netral,Sistem Informasi (SALAM/Portal),PTIPD,Tangible
+438,"Sistem pengembalian buku error, denda muncul padahal udah balikin tepat waktu.",negatif,Perpustakaan,UPT Perpustakaan,Reliability
+407,Gedung Rektoratnya UIN Bandung Punya,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+210,Semoga anak2 ku bisa sekolah disini Aamiin..,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+115,"Fitur KRS online di SALAM suka ngehang pas klik simpan, takut datanya gak kesimpan.",negatif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+378,"Tolong dong buat mba yg pake kacamata yang duduk paling ujung yang kesorot puntu di ruangan kemahasiswaan lantai 4 kondisikan kalo ada tamu dateng ya disambut. Universitas islam kok gatau adab. Udah bilang ""permisi, assalamualaikuum"" cuma ngelirik sambil nunduk. disamperin gada ramah-ramahnya. Malu2in uin aja",negatif,Administrasi & Layanan Akademik,BAK / Fakultas,Empathy
+315,Universitas Islam yang nyaman dan suasana yang mendukung untuk perkuliahan di Kota Bandung,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+508,"Tugas yang sudah dinilai di E-Knows gak ada komentar dosen, jadi gak tau salahnya di mana.",negatif,E-Learning (E-Knows),PTIPD,Reliability
+300,"Kampusnya cukup luas (sekitar 9 ha), bagus, dan bersih.",positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+260,Saya cari buku tentang metodologi penelitian di perpustakaan.,netral,Perpustakaan,UPT Perpustakaan,Tangible
+21,LC UIN Bandung menyediakan kursus bahasa Inggris dan bahasa Arab.,netral,Pusat Bahasa (LC),Pusat Bahasa (LC),Assurance
+269,Sudah 4 jam lebih tapi tidak bisa di klik websitenya,negatif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+157,"Perpustakaan berisik, banyak yang ngobrol keras tapi petugas diam aja.",negatif,Perpustakaan,UPT Perpustakaan,Tangible
+208,Uin 1 Bandung Cibiru Bandung timur,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+429,Ada yang tau perpustakaan UIN buka sampai jam berapa?,netral,Perpustakaan,UPT Perpustakaan,Tangible
+496,Ada yang tau kapan jadwal tes TOEFL di LC bulan ini?,netral,Pusat Bahasa (LC),Pusat Bahasa (LC),Assurance
+502,Skor minimal TOEFL buat sidang di prodi saya beda sama prodi lain.,netral,Pusat Bahasa (LC),Pusat Bahasa (LC),Assurance
+466,"Proses bebas pustaka berbelit, harus bolak-balik antar bagian.",negatif,Perpustakaan,UPT Perpustakaan,Responsiveness
+81,Overall good,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+492,"Materi dari dosen gak lengkap di E-Knows, banyak pertemuan yang kosong.",negatif,E-Learning (E-Knows),PTIPD,Reliability
+239,"Alhamdulillah,,di tempat ini kah anak kami di didik n menjadi bermanfaat bagi Nusa bangsa serta agama. Terima kasih kpd para Dosen² pembingbing terima kadis kpd pak Rektor UIN.",positif,Administrasi & Layanan Akademik,BAK / Fakultas,Empathy
+405,Kantor tempat rektor dan guru besar uin,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+455,"Notifikasi tugas di E-Knows gak pernah muncul, saya sering telat ngumpulin.",negatif,E-Learning (E-Knows),PTIPD,Responsiveness
+521,"jadwal kuliah di SALAM belum muncul padahal besok udah mulai kelas, bingung mau masuk kelas mana",negatif,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+334,Mahasiswa PMI FDK,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+482,Saya biasanya cek katalog buku lewat komputer di perpustakaan.,netral,Perpustakaan,UPT Perpustakaan,Tangible
+352,Alhamdulillah anak saya bisa kuliah disini,netral,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+289,Alhamdulilah berkah ilmunya,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+54,"Untuk mahasiswa tempatnya adem dan rindang bagi kampus 1, banyak tempat parkir dan ada beberapa jalan untuk di gunakan oleh kursi roda di fakultas, untuk kampus 2 sedang di progress dan sejauh yg saya tahu bakalan jadi bagus banget kalau semua dah jadi plus pohon pohon nya sudah rindang agar tidak panas.",positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+419,Universitas Islam terbaik di Indonesia,positif,Fasilitas & Lingkungan Kampus,Bagian Umum,Assurance
+522,Pelayanan secara langsung dari staf fakultas sains dan teknologi cukup bagus,positif,Administrasi & Layanan Akademik,BAK / Fakultas,Assurance
+488,Presensi lewat E-Knows kadang gak tercatat padahal udah klik hadir.,negatif,E-Learning (E-Knows),PTIPD,Reliability
+152,"Kemarin saya login SALAM buat cek nilai, ya biasa aja gak ada masalah.",netral,Sistem Informasi (SALAM/Portal),PTIPD,Reliability
+25,Tampilan SALAM yang sekarang lebih rapi dan gampang dipahami buat mahasiswa baru.,positif,Sistem Informasi (SALAM/Portal),PTIPD,Tangible
+368,"Sekarang mantap gedung"""" baru,tp sayang perawatannya dan kebersihan kurang",negatif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible
+389,"Parah tiap hari lewat uin cibiru bikin jalanan macet, bagaimana ini",negatif,Fasilitas & Lingkungan Kampus,Bagian Umum,Tangible

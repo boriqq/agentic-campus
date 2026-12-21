@@ -1,0 +1,310 @@
+{
+  "intents": [
+    {
+      "tag": "sapaan",
+      "patterns": [
+        "halo",
+        "hai",
+        "hi",
+        "selamat pagi",
+        "selamat siang",
+        "selamat sore",
+        "selamat malam",
+        "permisi",
+        "assalamualaikum",
+        "ada orang di sini",
+        "hai bot",
+        "halo bot"
+      ],
+      "responses": [
+        "Halo! Saya Bot Layanan Akademik. Ada yang ingin ditanyakan seputar pelayanan dan kepuasan akademik?",
+        "Hai! Silakan tanyakan apa saja tentang layanan akademik kampus.",
+        "Selamat datang! Ada yang bisa saya bantu terkait layanan akademik?"
+      ]
+    },
+    {
+      "tag": "perpisahan",
+      "patterns": [
+        "sampai jumpa",
+        "dadah",
+        "bye",
+        "selamat tinggal",
+        "sudah cukup",
+        "saya pamit dulu",
+        "sampai ketemu lagi",
+        "sampai nanti",
+        "saya keluar dulu"
+      ],
+      "responses": [
+        "Sampai jumpa! Semoga informasinya membantu.",
+        "Terima kasih sudah berkunjung, sampai jumpa lagi!",
+        "Baik, sampai ketemu lagi!"
+      ]
+    },
+    {
+      "tag": "terima_kasih",
+      "patterns": [
+        "terima kasih",
+        "makasih",
+        "thanks",
+        "terima kasih banyak",
+        "trims",
+        "oke terima kasih",
+        "mantap makasih",
+        "jawabannya sangat membantu",
+        "bagus sekali terima kasih"
+      ],
+      "responses": [
+        "Sama-sama! Senang bisa membantu.",
+        "Dengan senang hati! Kabari saya jika ada pertanyaan lain.",
+        "Sama-sama, semoga lancar urusan akademiknya!"
+      ]
+    },
+    {
+      "tag": "tentang_bot",
+      "patterns": [
+        "kamu siapa",
+        "siapa kamu",
+        "kamu bisa apa",
+        "apa fungsi kamu",
+        "kamu bot apa",
+        "apa yang bisa kamu bantu",
+        "perkenalkan dirimu",
+        "bot ini untuk apa",
+        "fitur apa saja yang kamu punya"
+      ],
+      "responses": [
+        "Saya chatbot berbasis deep learning yang menjawab pertanyaan seputar pelayanan akademik, seperti KRS, surat keterangan, jam layanan, keluhan, dan survei kepuasan mahasiswa."
+      ]
+    },
+    {
+      "tag": "definisi_kepuasan",
+      "patterns": [
+        "apa itu kepuasan pelayanan akademik",
+        "apa yang dimaksud kepuasan mahasiswa",
+        "jelaskan kepuasan layanan akademik",
+        "definisi kepuasan pelayanan",
+        "kepuasan mahasiswa itu apa",
+        "arti kepuasan layanan akademik",
+        "apa pengertian kepuasan pelayanan",
+        "maksud dari kepuasan layanan"
+      ],
+      "responses": [
+        "Kepuasan pelayanan akademik adalah tingkat perasaan puas mahasiswa setelah membandingkan layanan akademik yang diterima dengan harapan mereka. Jika layanan sesuai atau melebihi harapan, mahasiswa puas."
+      ]
+    },
+    {
+      "tag": "dimensi_servqual",
+      "patterns": [
+        "apa itu servqual",
+        "sebutkan dimensi servqual",
+        "apa saja dimensi kualitas layanan",
+        "lima dimensi servqual",
+        "jelaskan tangible reliability responsiveness",
+        "apa itu assurance dan empathy",
+        "dimensi apa yang dipakai untuk mengukur kualitas pelayanan",
+        "model servqual itu apa",
+        "apa arti reliability dalam pelayanan",
+        "apa itu responsiveness"
+      ],
+      "responses": [
+        "Servqual memiliki lima dimensi: tangible (bukti fisik seperti ruang layanan dan sistem), reliability (keandalan dan ketepatan layanan), responsiveness (kecepatan tanggap staf), assurance (pengetahuan dan kesopanan staf), dan empathy (perhatian personal kepada mahasiswa)."
+      ]
+    },
+    {
+      "tag": "cara_mengukur",
+      "patterns": [
+        "bagaimana cara mengukur kepuasan mahasiswa",
+        "metode mengukur kepuasan layanan",
+        "cara menilai kepuasan pelayanan akademik",
+        "apa itu skala likert",
+        "bagaimana survei kepuasan dilakukan",
+        "apa itu indeks kepuasan mahasiswa",
+        "cara menghitung kepuasan",
+        "kuesioner kepuasan mahasiswa itu seperti apa"
+      ],
+      "responses": [
+        "Kepuasan biasanya diukur lewat kuesioner survei dengan skala Likert (misalnya 1 sampai 5). Skor jawaban responden dirata-rata menjadi Indeks Kepuasan Mahasiswa, lalu dibandingkan antara harapan dan kenyataan untuk tiap dimensi layanan."
+      ]
+    },
+    {
+      "tag": "jam_layanan",
+      "patterns": [
+        "jam berapa layanan akademik buka",
+        "jam pelayanan akademik",
+        "kapan bagian akademik buka",
+        "jadwal layanan akademik",
+        "layanan akademik buka sampai jam berapa",
+        "apakah akademik buka hari sabtu",
+        "jam operasional bagian akademik",
+        "kapan kantor akademik tutup",
+        "hari apa saja akademik melayani"
+      ],
+      "responses": [
+        "Layanan akademik umumnya buka Senin sampai Jumat pukul 08.00 sampai 15.00. Di luar jam tersebut, Anda bisa memakai layanan daring melalui email atau portal akademik."
+      ]
+    },
+    {
+      "tag": "krs",
+      "patterns": [
+        "bagaimana cara mengisi krs",
+        "cara isi krs online",
+        "kapan pengisian krs",
+        "krs tidak bisa diisi",
+        "apa itu krs",
+        "cara registrasi mata kuliah",
+        "jadwal pengisian krs",
+        "saya gagal input krs",
+        "kenapa krs saya error",
+        "cara mengubah krs"
+      ],
+      "responses": [
+        "KRS diisi melalui portal akademik pada masa registrasi sesuai kalender akademik. Jika ada kendala, hubungi bagian akademik atau dosen pembimbing akademik."
+      ]
+    },
+    {
+      "tag": "surat_keterangan",
+      "patterns": [
+        "cara membuat surat keterangan aktif kuliah",
+        "bagaimana mengurus surat keterangan mahasiswa aktif",
+        "berapa lama surat keterangan jadi",
+        "surat aktif kuliah diproses berapa hari",
+        "saya butuh surat keterangan aktif",
+        "mengajukan surat keterangan",
+        "syarat surat keterangan mahasiswa",
+        "di mana mengurus surat keterangan"
+      ],
+      "responses": [
+        "Surat keterangan aktif kuliah diajukan ke bagian akademik dan biasanya selesai dalam satu sampai tiga hari kerja setelah pengajuan diterima."
+      ]
+    },
+    {
+      "tag": "transkrip_nilai",
+      "patterns": [
+        "cara meminta transkrip nilai",
+        "bagaimana mengajukan transkrip",
+        "transkrip nilai bisa diambil di mana",
+        "syarat cetak transkrip",
+        "berapa lama transkrip selesai",
+        "saya ingin legalisir transkrip",
+        "mengurus transkrip akademik",
+        "dokumen untuk transkrip apa saja"
+      ],
+      "responses": [
+        "Transkrip nilai diajukan ke bagian akademik dengan melampirkan formulir permohonan dan bukti pembayaran jika diperlukan. Waktu proses mengikuti standar layanan kampus."
+      ]
+    },
+    {
+      "tag": "revisi_nilai",
+      "patterns": [
+        "nilai saya salah",
+        "bagaimana cara revisi nilai",
+        "nilai belum keluar",
+        "nilai tidak sesuai",
+        "cara komplain nilai",
+        "nilai saya kosong di portal",
+        "mengajukan perbaikan nilai",
+        "nilai tidak muncul di khs",
+        "protes nilai ke siapa"
+      ],
+      "responses": [
+        "Jika nilai keliru atau belum muncul, ajukan permohonan revisi nilai kepada dosen pengampu dan bagian akademik, lengkap dengan bukti pendukung seperti hasil ujian atau tugas."
+      ]
+    },
+    {
+      "tag": "cuti_akademik",
+      "patterns": [
+        "bagaimana cara cuti kuliah",
+        "syarat cuti akademik",
+        "kapan mengajukan cuti",
+        "saya ingin cuti semester",
+        "prosedur cuti akademik",
+        "berapa lama boleh cuti",
+        "mengurus cuti kuliah",
+        "cuti akademik diajukan ke mana"
+      ],
+      "responses": [
+        "Cuti akademik diajukan sebelum perkuliahan dimulai dengan persetujuan dosen pembimbing akademik dan pimpinan program studi, lalu diproses oleh bagian akademik."
+      ]
+    },
+    {
+      "tag": "portal_error",
+      "patterns": [
+        "portal akademik tidak bisa dibuka",
+        "susah login portal akademik",
+        "lupa password portal",
+        "sistem akademik error",
+        "website akademik lambat",
+        "tidak bisa masuk ke siakad",
+        "portal sering down",
+        "akun portal saya terkunci",
+        "siakad tidak bisa diakses"
+      ],
+      "responses": [
+        "Jika portal bermasalah, coba bersihkan cache atau gunakan browser lain. Untuk lupa password atau akun terkunci, hubungi bagian akademik atau unit TI kampus dengan membawa NIM dan kartu mahasiswa."
+      ]
+    },
+    {
+      "tag": "keluhan",
+      "patterns": [
+        "bagaimana cara menyampaikan keluhan",
+        "saya ingin komplain layanan akademik",
+        "di mana mengajukan pengaduan",
+        "pelayanan akademik lambat",
+        "staf akademik kurang ramah",
+        "mau memberi saran untuk layanan akademik",
+        "kotak saran ada di mana",
+        "saya kecewa dengan pelayanan",
+        "cara melapor layanan buruk",
+        "saya mau mengadu"
+      ],
+      "responses": [
+        "Keluhan atau saran dapat disampaikan lewat kotak saran, formulir pengaduan online, email, atau langsung ke bagian akademik. Setiap masukan akan ditindaklanjuti untuk perbaikan layanan."
+      ]
+    },
+    {
+      "tag": "faktor_kepuasan",
+      "patterns": [
+        "apa yang memengaruhi kepuasan mahasiswa",
+        "faktor penentu kepuasan layanan",
+        "kenapa mahasiswa tidak puas",
+        "penyebab ketidakpuasan layanan akademik",
+        "apa saja faktor kepuasan pelayanan",
+        "yang bikin mahasiswa puas apa",
+        "mengapa kepuasan rendah"
+      ],
+      "responses": [
+        "Faktor utama kepuasan mahasiswa adalah kecepatan layanan, keramahan staf, kejelasan informasi, dan kemudahan sistem. Layanan lambat, informasi tidak jelas, dan prosedur berbelit menurunkan kepuasan."
+      ]
+    },
+    {
+      "tag": "meningkatkan_kepuasan",
+      "patterns": [
+        "bagaimana cara meningkatkan kepuasan mahasiswa",
+        "cara memperbaiki layanan akademik",
+        "apa solusi agar layanan lebih baik",
+        "saran peningkatan pelayanan akademik",
+        "bagaimana meningkatkan mutu layanan",
+        "upaya perbaikan layanan akademik",
+        "apa yang harus dilakukan kampus agar mahasiswa puas"
+      ],
+      "responses": [
+        "Kampus dapat meningkatkan kepuasan dengan digitalisasi layanan, pelatihan staf, standar waktu layanan yang jelas, SOP yang seragam, serta tindak lanjut atas keluhan dan hasil survei."
+      ]
+    },
+    {
+      "tag": "manfaat_survei",
+      "patterns": [
+        "untuk apa survei kepuasan",
+        "kenapa perlu survei kepuasan mahasiswa",
+        "apa manfaat mengukur kepuasan",
+        "hasil survei dipakai untuk apa",
+        "pentingnya kepuasan mahasiswa",
+        "dampak mahasiswa yang puas"
+      ],
+      "responses": [
+        "Hasil survei kepuasan dipakai sebagai bahan evaluasi dan perbaikan mutu layanan secara berkelanjutan. Mahasiswa yang puas cenderung lebih loyal, berprestasi, dan memberi citra positif bagi kampus."
+      ]
+    }
+  ]
+}

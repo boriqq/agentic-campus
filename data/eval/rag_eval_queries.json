@@ -1,0 +1,194 @@
+[
+  {
+    "query_id": "Q01",
+    "category": "akronim_teknis",
+    "query": "Akun terkunci setelah 5 kali gagal login dan email reset sandi tidak masuk dalam 15 menit, berkas apa yang dibawa ke loket untuk reset manual?",
+    "expected_doc_id": "SOP-01-SALAM",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["ktm", "nim", "ptipd", "1 hari kerja"]
+  },
+  {
+    "query_id": "Q02",
+    "category": "parafrase_santai",
+    "query": "Kemarin pas klik simpan KRS muncul jadwal ganda yang bentrok, kapan masa revisi batal tambah mata kuliah dan perlu persetujuan siapa?",
+    "expected_doc_id": "SOP-01-SALAM",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["jadwal ganda", "masa revisi", "1 minggu", "dosen wali"]
+  },
+  {
+    "query_id": "Q03",
+    "category": "akronim_teknis",
+    "query": "Kenapa muncul error captcha, halaman blank, atau pemuatan data tidak selesai saat periode puncak registrasi dan bagaimana cara mengatasinya?",
+    "expected_doc_id": "SOP-01-SALAM",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["cache", "incognito", "captcha", "screenshot"]
+  },
+  {
+    "query_id": "Q04",
+    "category": "akronim_teknis",
+    "query": "Sudah seminggu kuliah tapi kelas belum muncul di E-Knows dan lupa enrol key, syarat berkas apa yang dikirim ke helpdesk bila tetap tidak ketemu?",
+    "expected_doc_id": "SOP-02-EKNOWS",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["enrol key", "dosen pengampu", "krs", "1–2 hari kerja"]
+  },
+  {
+    "query_id": "Q05",
+    "category": "parafrase_santai",
+    "query": "Mau kumpulin tugas berupa rekaman video tapi ukurannya melebihi batas maksimum 20 MB di sistem, solusinya gimana?",
+    "expected_doc_id": "SOP-02-EKNOWS",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["10–20 mb", "google drive", "tautan", "submit assignment"]
+  },
+  {
+    "query_id": "Q06",
+    "category": "prosedur_spesifik",
+    "query": "Tadi sudah klik hadir saat sesi kuliah daring tapi absensi gak tercatat, maksimal berapa jam harus kirim bukti screenshot ke dosen?",
+    "expected_doc_id": "SOP-02-EKNOWS",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["submit attendance", "recorded", "1×24 jam", "screenshot"]
+  },
+  {
+    "query_id": "Q07",
+    "category": "akronim_teknis",
+    "query": "Saat menyambungkan hotspot kampus muncul 3 kolom EAP PEAP dan CA Certificate, kolom Identity diisi NIM atau alamat email student?",
+    "expected_doc_id": "SOP-03-WIFI-SSO",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["peap", "nim", "ca certificate", "2 perangkat"]
+  },
+  {
+    "query_id": "Q08",
+    "category": "parafrase_santai",
+    "query": "Setelah ganti sandi di portal, berapa menit harus nunggu sinkronisasi RADIUS agar bisa konek lagi dan kalau tetap gagal bawa berkas apa ke loket?",
+    "expected_doc_id": "SOP-03-WIFI-SSO",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["15–30 menit", "radius", "mac address", "1 hari kerja"]
+  },
+  {
+    "query_id": "Q09",
+    "category": "cross_unit_tricky",
+    "query": "Sinyal internet di ruang baca perpustakaan sering putus dan lag pas akses jurnal, data lokasi apa yang wajib dicatat untuk laporan perbaikan Access Point?",
+    "expected_doc_id": "SOP-03-WIFI-SSO",
+    "expected_unit": "PTIPD",
+    "expected_keywords": ["ssid", "forget network", "access point", "1–2 hari kerja"]
+  },
+  {
+    "query_id": "Q10",
+    "category": "akronim_teknis",
+    "query": "Bagaimana langkah daftar tes TOAFL secara daring pakai virtual account dan berkas apa yang wajib dibawa saat hadir di lokasi tes?",
+    "expected_doc_id": "SOP-04-LC",
+    "expected_unit": "Pusat Bahasa (LC)",
+    "expected_keywords": ["virtual account", "kartu peserta", "ktm", "15–30 menit"]
+  },
+  {
+    "query_id": "Q11",
+    "category": "prosedur_spesifik",
+    "query": "Apakah batas skor minimal kelulusan tes bahasa untuk syarat sidang skripsi sama antara prodi umum dan prodi kebahasaan atau pascasarjana?",
+    "expected_doc_id": "SOP-04-LC",
+    "expected_unit": "Pusat Bahasa (LC)",
+    "expected_keywords": ["400–450", "475–525", "pascasarjana", "program studi"]
+  },
+  {
+    "query_id": "Q12",
+    "category": "parafrase_santai",
+    "query": "Kalau pengambilan sertifikat hasil tes diwakilkan teman perlu bawa apa, dan berapa hari proses revisi bila ada salah ketik nama?",
+    "expected_doc_id": "SOP-04-LC",
+    "expected_unit": "Pusat Bahasa (LC)",
+    "expected_keywords": ["surat kuasa", "salah ketik", "2–3 hari kerja", "ktm"]
+  },
+  {
+    "query_id": "Q13",
+    "category": "multi_syarat",
+    "query": "Apa saja syarat berkas wajib dan alur lengkap mengurus surat bebas pustaka termasuk unggah naskah skripsi ke repository digilib?",
+    "expected_doc_id": "SOP-05-PERPUS",
+    "expected_unit": "UPT Perpustakaan",
+    "expected_keywords": ["bebas pustaka", "self-upload", "digilib", "1 hari kerja"]
+  },
+  {
+    "query_id": "Q14",
+    "category": "parafrase_santai",
+    "query": "Mahasiswa S1 boleh pinjam maksimal berapa eksemplar buku berapa lama, dan bagaimana penghapusan denda jika sistem pengembalian error?",
+    "expected_doc_id": "SOP-05-PERPUS",
+    "expected_unit": "UPT Perpustakaan",
+    "expected_keywords": ["3–5 eksemplar", "7–14 hari", "denda", "bukti"]
+  },
+  {
+    "query_id": "Q15",
+    "category": "parafrase_santai",
+    "query": "Sampai jam berapa ruang baca buka, bagaimana aturan penitipan tas di loker, dan minimal berapa orang untuk pesan ruang diskusi kelompok?",
+    "expected_doc_id": "SOP-05-PERPUS",
+    "expected_unit": "UPT Perpustakaan",
+    "expected_keywords": ["08.00–16.00", "loker", "ruang diskusi", "3 mahasiswa"]
+  },
+  {
+    "query_id": "Q16",
+    "category": "prosedur_spesifik",
+    "query": "Kantor tata usaha akademik buka hari dan jam berapa, apakah hari Sabtu melayani, serta jam istirahat loketnya sampai pukul berapa?",
+    "expected_doc_id": "SOP-06-BAK",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["08.00", "15.00", "12.00", "sabtu"]
+  },
+  {
+    "query_id": "Q17",
+    "category": "multi_syarat",
+    "query": "Berapa semester minimal kuliah agar boleh mengajukan berhenti studi sementara, maksimal berapa semester, dan siapa saja yang harus menyetujui SK cuti?",
+    "expected_doc_id": "SOP-06-BAK",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["2 semester", "dosen pembimbing akademik", "sk cuti", "3–5 hari kerja"]
+  },
+  {
+    "query_id": "Q18",
+    "category": "cross_unit_tricky",
+    "query": "Nilai mata kuliah kosong atau keliru di KHS padahal sudah ikut ujian, maksimal berapa hari lapor ke dosen dan dokumen berita acara apa yang diperlukan?",
+    "expected_doc_id": "SOP-06-BAK",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["14 hari", "berita acara", "ketua program studi", "3–5 hari kerja"]
+  },
+  {
+    "query_id": "Q19",
+    "category": "prosedur_spesifik",
+    "query": "Bagaimana klasifikasi Prioritas 1, Prioritas 2, dan Prioritas 3 beserta batas waktu respon dan resolusi SLA pengaduan mahasiswa?",
+    "expected_doc_id": "SOP-07-PENGADUAN-SLA",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["prioritas 1", "prioritas 2", "prioritas 3", "24 jam"]
+  },
+  {
+    "query_id": "Q20",
+    "category": "cross_unit_tricky",
+    "query": "Keluhan parkir macet saat acara wisuda, kebersihan mushola, atau satpam gerbang kurang ramah masuk ke unit mana dan bagaimana eskalasi berjenjang bila lewat SLA?",
+    "expected_doc_id": "SOP-07-PENGADUAN-SLA",
+    "expected_unit": "Bagian Umum",
+    "expected_keywords": ["bagian umum", "parkir", "eskalasi", "pimpinan"]
+  },
+  {
+    "query_id": "Q21",
+    "category": "akronim_teknis",
+    "query": "Apa yang terjadi dalam mekanisme human-in-the-loop jika confidence prediksi sentimen AI di bawah 0.75 dan kapan tiket otomatis diberi label PERLU_DITINDAK?",
+    "expected_doc_id": "SOP-07-PENGADUAN-SLA",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["0.75", "tinjau_manual", "perlu_ditindak", "operator manusia"]
+  },
+  {
+    "query_id": "Q22",
+    "category": "teori_servqual_ikm",
+    "query": "Sebutkan lima dimensi model SERVQUAL beserta makna Tangible, Reliability, Responsiveness, Assurance, dan Empathy dalam pelayanan akademik.",
+    "expected_doc_id": "SOP-08-SERVQUAL-IKM",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["tangible", "reliability", "responsiveness", "assurance", "empathy"]
+  },
+  {
+    "query_id": "Q23",
+    "category": "teori_servqual_ikm",
+    "query": "Bagaimana konversi skor kuesioner skala Likert 1 sampai 5 ke skala 0–100 untuk menghitung IKM dan rentang nilai kategori mutu Sangat Baik?",
+    "expected_doc_id": "SOP-08-SERVQUAL-IKM",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["likert", "gap servqual", "88,31", "76,61"]
+  },
+  {
+    "query_id": "Q24",
+    "category": "teori_servqual_ikm",
+    "query": "Strategi apa saja yang diterapkan kampus untuk meningkatkan skor IKM secara berkelanjutan dan lembaga mana yang berkoordinasi dengan BAK?",
+    "expected_doc_id": "SOP-08-SERVQUAL-IKM",
+    "expected_unit": "BAK / Fakultas",
+    "expected_keywords": ["digitalisasi", "service excellence", "sla", "lpm"]
+  }
+]

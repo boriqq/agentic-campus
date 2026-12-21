@@ -1,0 +1,84 @@
+version: "1.0"
+institution: "UIN Sunan Gunung Djati Bandung"
+system_name: "Agentic Campus Multi-Agent NLP"
+
+# Matriks routing unit & SLA target (dalam jam kerja)
+unit_sla_matrix:
+  PTIPD:
+    HIGH: 12
+    MEDIUM: 24
+    LOW: 48
+    cakupan:
+      - "Sistem Informasi (SALAM/Portal)"
+      - "E-Learning (E-Knows)"
+      - "Jaringan & Infrastruktur IT"
+    kontak: "helpdesk-ptipd@uinsgd.ac.id"
+  BAK / Fakultas:
+    HIGH: 24
+    MEDIUM: 48
+    LOW: 72
+    cakupan:
+      - "Administrasi & Layanan Akademik"
+    kontak: "bak@uinsgd.ac.id"
+  Pusat Bahasa (LC):
+    HIGH: 24
+    MEDIUM: 48
+    LOW: 72
+    cakupan:
+      - "Pusat Bahasa (LC)"
+    kontak: "lc@uinsgd.ac.id"
+  UPT Perpustakaan:
+    HIGH: 24
+    MEDIUM: 48
+    LOW: 72
+    cakupan:
+      - "Perpustakaan"
+    kontak: "perpustakaan@uinsgd.ac.id"
+  Bagian Umum:
+    HIGH: 24
+    MEDIUM: 72
+    LOW: 120
+    cakupan:
+      - "Fasilitas & Lingkungan Kampus"
+    kontak: "bagian-umum@uinsgd.ac.id"
+
+default_unit: "BAK / Fakultas"
+
+# Aturan klasifikasi prioritas eskalasi
+priority_rules:
+  emergency_keywords:
+    - "error"
+    - "eror"
+    - "down"
+    - "tidak bisa login"
+    - "gabisa login"
+    - "ga bisa login"
+    - "krs"
+    - "sidang"
+    - "wisuda"
+    - "nilai hilang"
+    - "terkunci"
+    - "gagal"
+    - "timeout"
+    - "time out"
+  high_condition: "sentimen == 'negatif' dan memuat emergency_keywords"
+  medium_condition: "sentimen == 'negatif' tanpa emergency_keywords"
+  low_condition: "sentimen selain negatif"
+
+# Ambang keyakinan model IndoBERT-v2 terkalibrasi (Temperature Scaling)
+sentiment_thresholds:
+  manual_review_threshold: 0.75
+  low_confidence_flag: "TINJAU_MANUAL"
+  negative_action_flag: "PERLU_DITINDAK"
+  normal_action_flag: "NORMAL"
+
+# Aturan tata kelola & Responsible AI (Human-in-the-Loop)
+governance:
+  default_ticket_status: "PENDING_HUMAN_APPROVAL"
+  require_human_approval: true
+  require_sop_citation: true
+  max_self_correction_revisions: 1
+  max_llm_calls_normal_query: 2
+  short_term_memory_turns: 3
+  block_prompt_injection: true
+  redact_pii_before_llm: true

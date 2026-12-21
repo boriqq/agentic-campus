@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --bg-outer: #08090A;
+  --bg-sidebar: #0E0F12;
+  --bg-canvas: #111215;
+  --bg-elevated: #16171B;
+  --bg-inspector: #0F1013;
+  --bg-hover: #1D1F24;
+  --bg-active: #25272E;
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-control: rgba(255, 255, 255, 0.11);
+  --text-primary: #F7F8F8;
+  --text-secondary: #9BA1A6;
+  --text-muted: #62666D;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  color-scheme: dark;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin dark matte scrollbars blending with #111215 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24262D;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #353842;
+}
+
+/* Dark editorial markdown styling for Policy Report */
+.policy-prose h1 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #F7F8F8;
+  margin: 0 0 12px 0;
+}
+
+.policy-prose h2 {
+  font-size: 14.5px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #F7F8F8;
+  margin: 20px 0 8px 0;
+}
+
+.policy-prose h3 {
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #E2E6EC;
+  margin: 14px 0 6px 0;
+}
+
+.policy-prose p,
+.policy-prose li {
+  font-size: 13.5px;
+  line-height: 22px;
+  color: #D0D6E0;
+}
+
+.policy-prose ul,
+.policy-prose ol {
+  padding-left: 20px;
+  margin: 8px 0 12px 0;
+}
+
+.policy-prose li {
+  margin-bottom: 4px;
+}
+
+.policy-prose strong {
+  color: #F7F8F8;
+  font-weight: 600;
+}
+
+.policy-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+}
+
+.policy-prose th {
+  text-align: left;
+  background: #15161A;
+  color: #62666D;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.policy-prose td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #D0D6E0;
+}
+
+.policy-prose code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: #1E2026;
+  color: #C8CDD5;
+  padding: 1px 5px;
+  border-radius: 4px;
+}

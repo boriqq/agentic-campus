@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python Virtual Environment & Bytecode
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Model Weights, Runtime Databases & HuggingFace Cache
+models/
+storage/
+storage/hf_cache/
+
+# Frontend Dependencies, Production Bundle & TS Incremental Cache
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Temporary Logs & OS Metadata
+*.log
+.DS_Store
+Thumbs.db

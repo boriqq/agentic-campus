@@ -1,0 +1,143 @@
+{
+  "num_queries": 24,
+  "index_stats": {
+    "sop_naive_chunks": 45,
+    "sop_advanced_chunks": 124,
+    "bm25_chunks": 124
+  },
+  "device": "cuda",
+  "configs": {
+    "naive": {
+      "label": "Naive RAG",
+      "mode": "naive",
+      "use_unit_filter": false,
+      "metrics": {
+        "doc_recall_at_1": 0.9583,
+        "doc_recall_at_3": 1.0,
+        "doc_recall_at_5": 1.0,
+        "mrr_at_5": 0.9792,
+        "keyword_hit_rate_at_3": 0.9792
+      },
+      "latency_ms": {
+        "dense_ms": 15.166,
+        "bm25_ms": 0.0,
+        "rrf_ms": 0.0,
+        "rerank_ms": 0.0,
+        "total_retrieval_ms": 15.193
+      }
+    },
+    "hybrid_rrf": {
+      "label": "Hybrid RAG (RRF)",
+      "mode": "hybrid_rrf",
+      "use_unit_filter": false,
+      "metrics": {
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "doc_recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "keyword_hit_rate_at_3": 0.8479
+      },
+      "latency_ms": {
+        "dense_ms": 16.269,
+        "bm25_ms": 0.597,
+        "rrf_ms": 0.026,
+        "rerank_ms": 0.0,
+        "total_retrieval_ms": 16.945
+      }
+    },
+    "advanced": {
+      "label": "Advanced RAG",
+      "mode": "advanced",
+      "use_unit_filter": false,
+      "metrics": {
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "doc_recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "keyword_hit_rate_at_3": 0.9104
+      },
+      "latency_ms": {
+        "dense_ms": 14.497,
+        "bm25_ms": 0.581,
+        "rrf_ms": 0.026,
+        "rerank_ms": 29.955,
+        "total_retrieval_ms": 45.136
+      }
+    },
+    "advanced_filtered": {
+      "label": "Advanced + Unit Filter",
+      "mode": "advanced",
+      "use_unit_filter": true,
+      "metrics": {
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "doc_recall_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "keyword_hit_rate_at_3": 0.9208
+      },
+      "latency_ms": {
+        "dense_ms": 15.832,
+        "bm25_ms": 0.637,
+        "rrf_ms": 0.027,
+        "rerank_ms": 29.571,
+        "total_retrieval_ms": 46.15
+      }
+    }
+  },
+  "improved_by_advanced_examples": [
+    {
+      "query_id": "Q06",
+      "query": "Tadi sudah klik hadir saat sesi kuliah daring tapi absensi gak tercatat, maksimal berapa jam harus kirim bukti screenshot ke dosen?",
+      "expected_doc_id": "SOP-02-EKNOWS",
+      "improvement_type": "doc_rank_fixed",
+      "naive": {
+        "top1_doc_id": "SOP-01-SALAM",
+        "first_match_rank": 2,
+        "doc_recall_at_1": 0.0,
+        "doc_recall_at_3": 1.0,
+        "keyword_hit_rate_at_3": 1.0
+      },
+      "advanced": {
+        "top1_doc_id": "SOP-02-EKNOWS",
+        "top1_section": "Prosedur Presensi Daring (Absensi Mahasiswa)",
+        "first_match_rank": 1,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "keyword_hit_rate_at_3": 1.0
+      },
+      "advanced_filtered": {
+        "top1_doc_id": "SOP-02-EKNOWS",
+        "top1_section": "Prosedur Presensi Daring (Absensi Mahasiswa)",
+        "doc_recall_at_1": 1.0,
+        "keyword_hit_rate_at_3": 1.0
+      }
+    },
+    {
+      "query_id": "Q15",
+      "query": "Sampai jam berapa ruang baca buka, bagaimana aturan penitipan tas di loker, dan minimal berapa orang untuk pesan ruang diskusi kelompok?",
+      "expected_doc_id": "SOP-05-PERPUS",
+      "improvement_type": "keyword_precision_improved",
+      "naive": {
+        "top1_doc_id": "SOP-05-PERPUS",
+        "first_match_rank": 1,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "keyword_hit_rate_at_3": 0.75
+      },
+      "advanced": {
+        "top1_doc_id": "SOP-05-PERPUS",
+        "top1_section": "Layanan Ruang Baca, Ruang Diskusi, Loker, dan Tata Tertib",
+        "first_match_rank": 1,
+        "doc_recall_at_1": 1.0,
+        "doc_recall_at_3": 1.0,
+        "keyword_hit_rate_at_3": 1.0
+      },
+      "advanced_filtered": {
+        "top1_doc_id": "SOP-05-PERPUS",
+        "top1_section": "Layanan Ruang Baca, Ruang Diskusi, Loker, dan Tata Tertib",
+        "doc_recall_at_1": 1.0,
+        "keyword_hit_rate_at_3": 1.0
+      }
+    }
+  ]
+}

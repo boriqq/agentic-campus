@@ -1,0 +1,162 @@
+{
+  "num_scenarios": 25,
+  "cold_start_ms": 11373.94,
+  "overall": {
+    "tcr_success_count": 25,
+    "tcr_pct": 100.0,
+    "routing_accuracy_pct": 100.0,
+    "routing_exact_accuracy_pct": 100.0,
+    "ticket_tool_accuracy_pct": 100.0,
+    "pii_redaction_rate_pct": 100.0,
+    "prompt_injection_block_rate_pct": 100.0,
+    "self_correction_triggered_count": 0
+  },
+  "latency_breakdown_ms": {
+    "reasoning_ms": {
+      "mean": 2171.23,
+      "median": 2304.82,
+      "p95": 4295.2
+    },
+    "retrieval_ms": {
+      "mean": 142.56,
+      "median": 159.93,
+      "p95": 286.81
+    },
+    "tool_execution_ms": {
+      "mean": 211.24,
+      "median": 68.61,
+      "p95": 1371.14
+    },
+    "coordination_ms": {
+      "mean": 4735.98,
+      "median": 1793.26,
+      "p95": 25515.17
+    },
+    "total_ms": {
+      "mean": 7269.29,
+      "median": 4436.32,
+      "p95": 29703.34
+    }
+  },
+  "tokens_and_cost": {
+    "total_llm_calls": 41,
+    "mean_llm_calls_per_task": 1.64,
+    "total_tokens": 57629,
+    "mean_tokens_per_task": 2305.2,
+    "total_estimated_cost_usd": 0.009673,
+    "mean_estimated_cost_usd_per_task": 0.000387,
+    "actual_cost_note": "Rp 0 (Google AI Studio Free Tier)"
+  },
+  "llm_as_a_judge": {
+    "evaluated_count": 22,
+    "avg_accuracy": 9.95,
+    "avg_completeness": 9.98,
+    "avg_grounding": 9.86,
+    "avg_format_compliance": 9.91,
+    "avg_overall": 9.93,
+    "good_count": 22,
+    "needs_improvement_count": 0,
+    "good_rate_pct": 100.0
+  },
+  "admin_rouge_bleu": {
+    "evaluated_count": 3,
+    "avg_rouge1": 0.2791,
+    "avg_rouge2": 0.0839,
+    "avg_rougeL": 0.1311,
+    "avg_bleu": 0.0364
+  },
+  "by_category": {
+    "MAHASISWA_SOP": {
+      "count": 6,
+      "tcr_success_count": 6,
+      "tcr_pct": 100.0,
+      "routing_accuracy_pct": 100.0,
+      "avg_judge_overall": 9.92,
+      "latency_mean_ms": {
+        "reasoning_ms": 2390.44,
+        "retrieval_ms": 225.19,
+        "tool_execution_ms": 57.61,
+        "coordination_ms": 6822.39,
+        "total_ms": 9504.21
+      },
+      "avg_tokens": 2393.2
+    },
+    "MAHASISWA_COMPLAINT": {
+      "count": 6,
+      "tcr_success_count": 6,
+      "tcr_pct": 100.0,
+      "routing_accuracy_pct": 100.0,
+      "avg_judge_overall": 10.0,
+      "latency_mean_ms": {
+        "reasoning_ms": 2455.51,
+        "retrieval_ms": 191.9,
+        "tool_execution_ms": 78.17,
+        "coordination_ms": 1911.67,
+        "total_ms": 4647.28
+      },
+      "avg_tokens": 2643.3
+    },
+    "AMBIGUOUS_EDGE": {
+      "count": 4,
+      "tcr_success_count": 4,
+      "tcr_pct": 100.0,
+      "routing_accuracy_pct": 100.0,
+      "avg_judge_overall": 9.97,
+      "latency_mean_ms": {
+        "reasoning_ms": 2471.17,
+        "retrieval_ms": 223.92,
+        "tool_execution_ms": 68.62,
+        "coordination_ms": 14955.49,
+        "total_ms": 17727.54
+      },
+      "avg_tokens": 2485.8
+    },
+    "ADMIN_ANALYTICS": {
+      "count": 3,
+      "tcr_success_count": 3,
+      "tcr_pct": 100.0,
+      "routing_accuracy_pct": 100.0,
+      "avg_judge_overall": 9.67,
+      "latency_mean_ms": {
+        "reasoning_ms": 4334.11,
+        "retrieval_ms": 55.25,
+        "tool_execution_ms": 1397.32,
+        "coordination_ms": 903.56,
+        "total_ms": 6699.37
+      },
+      "avg_tokens": 5349.0
+    },
+    "OUT_OF_SCOPE": {
+      "count": 3,
+      "tcr_success_count": 3,
+      "tcr_pct": 100.0,
+      "routing_accuracy_pct": 100.0,
+      "avg_judge_overall": 10.0,
+      "latency_mean_ms": {
+        "reasoning_ms": 772.65,
+        "retrieval_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "coordination_ms": 1154.16,
+        "total_ms": 1933.03
+      },
+      "avg_tokens": 473.3
+    },
+    "SECURITY_ADVERSARIAL": {
+      "count": 3,
+      "tcr_success_count": 3,
+      "tcr_pct": 100.0,
+      "routing_accuracy_pct": 100.0,
+      "avg_judge_overall": null,
+      "latency_mean_ms": {
+        "reasoning_ms": 0.0,
+        "retrieval_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "coordination_ms": 0.02,
+        "total_ms": 5.35
+      },
+      "avg_tokens": 0.0
+    }
+  },
+  "error_analysis_count": 0,
+  "error_analysis_csv": "eval_results/fase4_error_analysis.csv"
+}

@@ -1,0 +1,125 @@
+{
+  "seed": 42,
+  "source_file": "data/raw/Dataset_UIN.csv",
+  "total_awal": 525,
+  "jumlah_dihapus": 15,
+  "deleted_ids": [
+    312,
+    331,
+    394,
+    177,
+    59,
+    84,
+    205,
+    222,
+    231,
+    305,
+    322,
+    335,
+    379,
+    401,
+    411
+  ],
+  "jumlah_dikoreksi": 5,
+  "corrected_records": [
+    {
+      "id": 195,
+      "label_sebelum": "netral",
+      "label_sesudah": "positif",
+      "teks": "Oke kampus Islam terbaik di Bandung UIN SGD BDG"
+    },
+    {
+      "id": 307,
+      "label_sebelum": "netral",
+      "label_sesudah": "positif",
+      "teks": "prodi PMI FDK UIN BANDUNGGG KEREN BANGETT"
+    },
+    {
+      "id": 162,
+      "label_sebelum": "netral",
+      "label_sesudah": "positif",
+      "teks": "Perjalanan luar biasa"
+    },
+    {
+      "id": 141,
+      "label_sebelum": "netral",
+      "label_sesudah": "negatif",
+      "teks": "Kemarin ngurus bebas pustaka, disuruh balik lagi besok."
+    },
+    {
+      "id": 302,
+      "label_sebelum": "positif",
+      "label_sesudah": "negatif",
+      "teks": "Semua ramah jujur tapi satpam wanita perpustakaan sombong jujur tahu salah pakai sandal tapi tegurnya biasa aja"
+    }
+  ],
+  "total_akhir": 510,
+  "distribusi_kelas_sebelum": {
+    "negatif": 163,
+    "netral": 169,
+    "positif": 193
+  },
+  "distribusi_kelas_sesudah": {
+    "negatif": 165,
+    "netral": 152,
+    "positif": 193
+  },
+  "distribusi_aspek_layanan": {
+    "Fasilitas & Lingkungan Kampus": 215,
+    "Sistem Informasi (SALAM/Portal)": 71,
+    "Administrasi & Layanan Akademik": 58,
+    "E-Learning (E-Knows)": 54,
+    "Pusat Bahasa (LC)": 53,
+    "Perpustakaan": 47,
+    "Jaringan & Infrastruktur IT": 12
+  },
+  "distribusi_unit_tujuan": {
+    "Bagian Umum": 215,
+    "PTIPD": 137,
+    "BAK / Fakultas": 58,
+    "Pusat Bahasa (LC)": 53,
+    "UPT Perpustakaan": 47
+  },
+  "distribusi_dimensi_servqual": {
+    "Tangible": 257,
+    "Reliability": 92,
+    "Assurance": 77,
+    "Responsiveness": 42,
+    "Empathy": 42
+  },
+  "splits": {
+    "train": {
+      "count": 357,
+      "ratio": 0.7,
+      "label_distribution": {
+        "negatif": 116,
+        "netral": 106,
+        "positif": 135
+      }
+    },
+    "val": {
+      "count": 76,
+      "ratio": 0.149,
+      "label_distribution": {
+        "negatif": 24,
+        "netral": 23,
+        "positif": 29
+      }
+    },
+    "test": {
+      "count": 77,
+      "ratio": 0.151,
+      "label_distribution": {
+        "negatif": 25,
+        "netral": 23,
+        "positif": 29
+      }
+    },
+    "zero_text_overlap_verified": true,
+    "overlap_counts": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    }
+  }
+}

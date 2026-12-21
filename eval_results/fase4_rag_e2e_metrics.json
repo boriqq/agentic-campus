@@ -1,0 +1,46 @@
+{
+  "selected_query_ids": [
+    "Q01",
+    "Q06",
+    "Q07",
+    "Q10",
+    "Q13",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q19",
+    "Q22"
+  ],
+  "num_queries": 10,
+  "modes": {
+    "naive": {
+      "label": "Naive RAG (Top-3)",
+      "top_k": 3,
+      "num_queries": 10,
+      "avg_faithfulness": 10.0,
+      "avg_relevancy": 9.95,
+      "hallucination_count": 0,
+      "hallucination_rate_pct": 0.0,
+      "top1_doc_accuracy_pct": 90.0,
+      "avg_context_chars": 2718.6,
+      "avg_retrieval_ms": 21.16,
+      "avg_generation_ms": 901.97,
+      "avg_generation_tokens": 1114.8
+    },
+    "advanced": {
+      "label": "Advanced RAG (Top-4)",
+      "top_k": 4,
+      "num_queries": 10,
+      "avg_faithfulness": 9.95,
+      "avg_relevancy": 9.9,
+      "hallucination_count": 0,
+      "hallucination_rate_pct": 0.0,
+      "top1_doc_accuracy_pct": 100.0,
+      "avg_context_chars": 1464.2,
+      "avg_retrieval_ms": 251.18,
+      "avg_generation_ms": 979.81,
+      "avg_generation_tokens": 935.6
+    }
+  },
+  "details_csv": "eval_results/fase4_rag_e2e_details.csv"
+}
