@@ -152,4 +152,8 @@ Opsi lain:
 | `POST` | `/api/analytics/batch` | Analisis sentimen batch IndoBERT-v2, IKM proksi, pemetaan unit & SERVQUAL, dan 10 keluhan prioritas (default 510 ulasan atau CSV unggahan). |
 | `POST` | `/api/analytics/policy-report` | Menyusun laporan kebijakan berbasis rute `ADMIN_ANALYTICS` dengan rujukan `SOP-07` dan `SOP-08`. |
 | `GET` | `/api/eval/summary` | Metrik Fase 1, 2, dan 4, histogram latensi 25 skenario, serta catatan diskusi kritis. |
+<<<<<<< HEAD
 | `GET` | `/api/eval/report-download` | Mengunduh `eval_results/EVALUATION_REPORT.md`. |
+=======
+| `GET` | `/api/eval/report-download` | Mengunduh `eval_results/EVALUATION_REPORT.md`. |
+>>>>>>> 7b5cd3220cf47de4c647c60ba57b263886df3bc8
