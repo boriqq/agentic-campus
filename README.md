@@ -38,7 +38,7 @@ Pada uji E2E RAG, pemecahan dokumen yang lebih kecil di mode produksi memangkas 
 | Guardrail PII & Injeksi | `100.0%` pada skenario uji | `0` kebocoran PII dan `0` bypass; injeksi dihentikan lokal (`0` token LLM) |
 | Skor LLM-as-a-Judge (n=22) | `9.93 / 10` (`22/22` Good) | Kategori `ADMIN_ANALYTICS`: Judge `9.67/10`, ROUGE-L `0.1311`, BLEU `0.0364` |
 | Ablasi Memento CBR (5 kasus) | Konsistensi `6.20 -> 10.00` (`+3.80/10`) | Pemanfaatan *lesson learned* naik `60% -> 100%`; tambahan latensi retrieval lokal `+22.3 ms` |
-| Latensi & Token | Median `4.44 dtk`, rata-rata `2.305` token/tugas | Mean warm `7.05 dtk`; P95 `29.70 dtk` akibat retry 429 pada `SC06` & `SC16` (Free Tier, biaya aktual `Rp 0`) |
+| Latensi & Token | Median `4.44 dtk`, rata-rata `2.305` token/tugas | Mean warm `7.27 dtk`; P95 `29.70 dtk` akibat retry 429 pada `SC06` & `SC16` (Free Tier, biaya aktual `Rp 0`) |
 
 ### Catatan & Keterbatasan
 
